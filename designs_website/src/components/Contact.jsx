@@ -131,6 +131,9 @@ export default function Contact({ variant = 'full' }) {
           </Magnetic>
 
           <div className="contact__links">
+            <a className="pill contact__cv" href={person.cv} download>
+              Download my CV <Arrow dir="s" />
+            </a>
             <div className="contact__mail-row">
               <a className="contact__mail serif" href={`mailto:${person.email}`}>
                 <RollText>{person.email}</RollText>

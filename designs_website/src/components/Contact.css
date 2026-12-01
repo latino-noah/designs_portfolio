@@ -134,6 +134,9 @@
   letter-spacing: 0.06em;
 }
 
+.contact__cv {
+  align-self: flex-start;
+}
 .contact__links {
   display: flex;
   flex-direction: column;

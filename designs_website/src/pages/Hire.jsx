@@ -161,6 +161,9 @@ function Hero() {
             <a className="pill" href="#services" onClick={(e) => go(e, '#services')}>
               Explore my services <Arrow dir="s" />
             </a>
+            <a className="pill" href={person.cv} download>
+              Download CV <Arrow dir="s" />
+            </a>
           </div>
         </div>
       </div>
@@ -497,6 +500,9 @@ function HireContact() {
           </div>
 
           <div className="hc__actions" data-fade>
+            <a className="pill" href={person.cv} download>
+              Download CV <Arrow dir="s" />
+            </a>
             <ul className="contact__socials hc__socials">
               {person.socials.map((s) => (
                 <li key={s.label}>

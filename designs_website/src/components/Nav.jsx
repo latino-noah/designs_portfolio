@@ -123,6 +123,10 @@ export default function Nav({ ready, page = 'home' }) {
           </span>
         </div>
 
+        <div className="nav__actions">
+        <a className="nav__item nav__cv mono" href={person.cv} download aria-label="Download my CV (PDF)">
+          <RollText>CV</RollText> <Arrow dir="s" />
+        </a>
         <Magnetic className="nav__item nav__toggle-wrap" strength={0.4}>
           <button
             ref={toggle}
@@ -140,6 +144,7 @@ export default function Nav({ ready, page = 'home' }) {
             </span>
           </button>
         </Magnetic>
+        </div>
       </div>
       </header>
 
@@ -167,6 +172,9 @@ export default function Nav({ ready, page = 'home' }) {
         <div className="menu__foot">
           <a href={`mailto:${person.email}`} className="menu__mail">
             <RollText>{person.email}</RollText>
+          </a>
+          <a href={person.cv} download className="menu__cv mono">
+            <RollText>Download CV</RollText> <Arrow dir="s" />
           </a>
           <ul className="menu__socials mono">
             {person.socials.map((s) => (

@@ -17,6 +17,7 @@ export const person = {
   timezone: 'Europe/Amsterdam',
   coords: '51.9225° N — 4.4792° E',
   email: 'noahda.c@outlook.com',
+  cv: '/noah-da-conceicao-cv.pdf',
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-handle' }, // TODO
     { label: 'GitHub', href: 'https://github.com/latino-noah' },

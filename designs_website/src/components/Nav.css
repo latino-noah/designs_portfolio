@@ -50,8 +50,27 @@
   font-variant-numeric: tabular-nums;
 }
 
-.nav__toggle-wrap {
+.nav__actions {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.nav__cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+.menu__cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.7em 1.2em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
 }
 .nav__toggle {
   display: inline-flex;
