@@ -110,8 +110,8 @@ export default function About() {
               {...responsive(about.portrait)}
               sizes={SIZES.aboutPortrait}
               alt={about.portraitAlt}
-              width="900"
-              height="1600"
+              width="640"
+              height="958"
               loading="lazy"
               decoding="async"
             />

@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { initLenis, lockScroll, scrollToTarget, ScrollTrigger } from './lib/motion';
+import Loader from './components/Loader';
 import Cursor from './components/Cursor';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
@@ -31,14 +32,14 @@ export default function App() {
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
   }, []);
 
-  // No loader: start the hero/nav intro as soon as the app has mounted.
-  useEffect(() => setReady(true), []);
+  const onLoaded = useCallback(() => setReady(true), []);
 
   return (
     <>
       <a className="skip-link" href="#about">
         Skip to content
       </a>
+      <Loader onDone={onLoaded} />
       <Cursor />
       <Nav ready={ready} />
       <main id="main">

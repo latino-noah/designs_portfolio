@@ -38,7 +38,9 @@ export default function Nav({ ready, page = 'home' }) {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION, () => {
-        gsap.set('.nav__item', { yPercent: -140 });
+        gsap.set('.nav__item:not(.nav__status)', { yPercent: -140 });
+        // The status meter doesn't slide in: it cross-fades with the loader's ALT reading in the same spot.
+        gsap.set('.nav__status', { autoAlpha: 0 });
       });
       return () => mm.revert();
     },
@@ -47,7 +49,8 @@ export default function Nav({ ready, page = 'home' }) {
   useGSAP(
     () => {
       if (!ready) return;
-      gsap.to('.nav__item', { yPercent: 0, duration: 1.4, stagger: 0.08, delay: 0.7 });
+      gsap.to('.nav__item:not(.nav__status)', { yPercent: 0, duration: 1.4, stagger: 0.08, delay: 0.7 });
+      gsap.to('.nav__status', { autoAlpha: 0.85, duration: 0.6, delay: 0.2, ease: 'power1.inOut' });
     },
     { scope: root, dependencies: [ready] }
   );

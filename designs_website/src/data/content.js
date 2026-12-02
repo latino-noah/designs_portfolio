@@ -41,7 +41,7 @@ export const about = {
   statement:
     "I'm Noah — a [creative developer] and [UI designer] from Rotterdam. I design interfaces that feel alive, then build them with code that moves with intent. Half designer, half engineer, fully obsessed with the details nobody asks for.",
   portrait: '/images/web/me.webp',
-  portraitAlt: 'Noah in a black jacket standing on a station platform at night',
+  portraitAlt: 'Noah in a navy France football shirt, sitting and looking over his shoulder in warm evening light',
   interests: [
     {
       title: 'UI / UX design',
