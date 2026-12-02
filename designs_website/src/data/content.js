@@ -77,6 +77,22 @@ export const fieldNotes = {
 /** Projects. `image` is shown in the gallery and the case-study view. TODO: replace descriptions, links and years. */
 export const projects = [
   {
+    id: 'nox',
+    title: 'NØX — Low Orbit',
+    kind: 'Fashion campaign — 3D',
+    year: '2026',
+    image: '/images/web/site-nox.webp',
+    alt: 'Homepage hero of NØX: a white off-shoulder silk dress in 3D between the giant serif words LOW and ORBIT on a deep green background',
+    description:
+      'A campaign site for a fictional Amsterdam fashion atelier. A 3D silk dress you can turn by hand, annotated like a product sheet, leading into the collection and an editorial campaign.',
+    role: 'Concept, art direction, UI design, development',
+    tech: ['React', 'Three.js', 'GSAP', 'Lenis'],
+    challenge: 'Make a luxury fashion drop feel exclusive and tactile on a screen, without losing the calm of an editorial.',
+    solution:
+      'An interactive 3D hero with hotspot annotations, oversized serif type, a restrained green-and-gold palette and slow scroll choreography.',
+    link: 'https://futureoffashion.vercel.app/',
+  },
+  {
     id: 'summit',
     title: 'Hiking Recommendation',
     kind: 'Travel platform — concept',
@@ -318,10 +334,10 @@ export const hire = {
     ],
   },
   work: [
+    { id: 'nox', category: 'Art Direction · 3D · Development' },
     { id: 'summit', category: 'Web Design · Development' },
     { id: 'urban-digital', category: 'Web Design · Development' },
     { id: 'nts-goons', category: '3D · Development' },
-    { id: 'gianni-watson', category: 'Art Direction · Development' },
   ],
   process: [
     { n: '01', title: 'Discover', text: 'Understanding the brand, goals and creative direction.' },

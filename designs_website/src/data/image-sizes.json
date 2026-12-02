@@ -82,6 +82,14 @@
       960
     ]
   },
+  "site-nox": {
+    "width": 1440,
+    "height": 900,
+    "variants": [
+      480,
+      960
+    ]
+  },
   "site-nts-goons": {
     "width": 1440,
     "height": 900,
