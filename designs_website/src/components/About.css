@@ -32,7 +32,7 @@
   position: relative;
 }
 .about__portrait {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 640 / 958; /* the photo's own ratio: nothing cropped */
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--ink-3);
@@ -42,8 +42,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 0%;
-  transform-origin: 44% 12%; /* the face, in the unmirrored photo */
+  transform-origin: 50% 0%;
   filter: brightness(1.1) contrast(1.04);
   will-change: transform;
 }

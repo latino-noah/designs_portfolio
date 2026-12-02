@@ -66,11 +66,10 @@ export default function About() {
         );
         gsap.fromTo(
           '.about__portrait img',
-          // Gentle drift, zoomed in around the face (transform-origin in About.css) so the head never leaves the frame.
-          { yPercent: -3, scale: 1.3 },
+          // Slow zoom-out pinned to the top edge (transform-origin in About.css): the whole photo stays in view.
+          { scale: 1.1 },
           {
-            yPercent: 2,
-            scale: 1.2,
+            scale: 1.06,
             ease: 'none',
             scrollTrigger: { trigger: '.about__portrait', start: 'top bottom', end: 'bottom top', scrub: true },
           }
