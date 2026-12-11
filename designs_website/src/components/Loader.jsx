@@ -59,6 +59,8 @@ export default function Loader({ onDone }) {
       const el = root.current;
       const q = gsap.utils.selector(el);
       let cancelled = false;
+      let fitWindow = null; // keeps the photo window between O and A (set up in build)
+      const stopFit = () => fitWindow && gsap.ticker.remove(fitWindow);
       document.documentElement.classList.add('is-intro');
 
       try {
@@ -68,6 +70,7 @@ export default function Loader({ onDone }) {
       }
 
       const finish = () => {
+        stopFit();
         document.documentElement.classList.remove('is-intro');
         window.scrollTo(0, 0); // in case someone dragged the scrollbar during the intro
         onDone();
@@ -114,7 +117,26 @@ export default function Loader({ onDone }) {
         const shiftR = (w / 2 + air) / s - (aBox.left - gapX);
 
         gsap.set(name, { transformOrigin: `${gapX - nameBox.left}px 50%` });
-        gsap.set(frame, { left: gapX - w / 2, top: capY - h / 2, width: w, height: h, clipPath: 'inset(0% 50% 0% 50%)' });
+        gsap.set(frame, { left: gapX - w / 2, top: capY - h / 2, width: w, height: h });
+
+        // The window is cut from the letters themselves: every frame it spans exactly the space between
+        // the inner edges of O and A (minus the breathing room), so it grows from nothing as they part and
+        // shuts as they close. (Tweening clip-path strings misfires: the browser shortens
+        // 'inset(0% 50% 0% 50%)' to 'inset(0% 50%)' and the left edge snaps open at once.)
+        const frameL = gapX - w / 2;
+        const frameR = gapX + w / 2;
+        fitWindow = () => {
+          const o = letters[1].getBoundingClientRect();
+          const a = letters[2].getBoundingClientRect();
+          const open = gsap.utils.clamp(0, 1, -gsap.getProperty(letters[1], 'x') / shiftL);
+          const gap = air * gsap.getProperty(name, 'scale') * open;
+          let l = Math.max(frameL, o.right + gap);
+          let r = Math.min(frameR, a.left - gap);
+          if (r <= l) l = r = gsap.utils.clamp(frameL, frameR, (o.right + a.left) / 2);
+          frame.style.clipPath = `inset(0px ${frameR - r}px 0px ${l - frameL}px)`;
+        };
+        fitWindow();
+        gsap.ticker.add(fitWindow);
         // All photos stay painted (so a cut never waits on decoding); the next cut simply stacks on top.
         gsap.set(imgs[0], { zIndex: 1 });
         gsap.set(q('.loader__caption'), { top: capY + h / 2 + 14, left: gapX - w / 2, width: w });
@@ -130,7 +152,6 @@ export default function Loader({ onDone }) {
           .to(name, { scale: s, duration: 0.95, ease: 'expo.inOut' }, 'open')
           .to(left, { x: -shiftL, duration: 0.95, ease: 'expo.inOut' }, 'open')
           .to(right, { x: shiftR, duration: 0.95, ease: 'expo.inOut' }, 'open')
-          .to(frame, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.95, ease: 'expo.inOut' }, 'open')
           .to(q('.loader__caption'), { autoAlpha: 1, duration: 0.4 }, 'open+=0.5');
 
         const count = q('.loader__count')[0];
@@ -155,7 +176,6 @@ export default function Loader({ onDone }) {
 
         t.addLabel('close', at)
           .to(q('.loader__caption'), { autoAlpha: 0, duration: 0.25 }, 'close')
-          .to(frame, { clipPath: 'inset(0% 50% 0% 50%)', duration: 0.6, ease: 'expo.in' }, 'close')
           .to(letters, { x: 0, duration: 0.6, ease: 'expo.in' }, 'close')
           .to(name, { scale: 1, duration: 0.6, ease: 'expo.in' }, 'close')
 
@@ -201,6 +221,7 @@ export default function Loader({ onDone }) {
 
       return () => {
         cancelled = true;
+        stopFit();
         document.documentElement.classList.remove('is-intro');
         window.removeEventListener('keydown', skip);
         skipBtn.removeEventListener('click', skip);
