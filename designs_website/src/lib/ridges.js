@@ -54,10 +54,3 @@ export function ridgePath({ seed, base, amp, peaks = [], detail = 8, roughness =
   }
   return `${d}L${width} ${height} Z`;
 }
-
-/** Open polyline version (no fill) for line-drawing animations. */
-export function ridgeLine(opts) {
-  return ridgePath(opts)
-    .replace(/^M0 \d+ L/, 'M')
-    .replace(/ L\d+ \d+ Z$/, '');
-}

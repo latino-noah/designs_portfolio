@@ -31,17 +31,3 @@ export function sized(src, width) {
   const w = m?.variants.find((v) => v >= width);
   return w ? src.replace(/\.webp$/, `-${w}.webp`) : src;
 }
-
-/** Warm the cache with the same candidate the <img> will pick. */
-export function preloadImage(src, sizes) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = img.onerror = resolve;
-    const { srcSet } = responsive(src);
-    if (srcSet && sizes) {
-      img.sizes = sizes;
-      img.srcset = srcSet;
-    }
-    img.src = src;
-  });
-}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { initLenis, lockScroll, scrollToTarget, ScrollTrigger } from './lib/motion';
-import Loader from './components/Loader';
+import Loader, { shouldPlayIntro } from './components/Loader';
 import Cursor from './components/Cursor';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
@@ -12,7 +12,9 @@ import Route from './components/Route';
 import Contact from './components/Contact';
 
 export default function App() {
-  const [ready, setReady] = useState(false);
+  // The intro plays once per session; after that the hero runs its own entrance straight away.
+  const [playIntro] = useState(shouldPlayIntro);
+  const [ready, setReady] = useState(!playIntro);
 
   useEffect(() => initLenis(), []);
 
@@ -39,11 +41,11 @@ export default function App() {
       <a className="skip-link" href="#about">
         Skip to content
       </a>
-      <Loader onDone={onLoaded} />
+      {playIntro && <Loader onDone={onLoaded} />}
       <Cursor />
       <Nav ready={ready} />
       <main id="main">
-        <Hero ready={ready} />
+        <Hero ready={ready} nameInPlace={playIntro} />
         <About />
         <FieldNotes />
         <Work />

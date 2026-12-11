@@ -49,6 +49,14 @@ html {
 html.is-locked {
   overflow: hidden;
 }
+/* During the intro the page keeps its normal scrollbar (and so the same width and vw), so NOAH doesn't
+   shift sideways when the loader hands off to the hero. Lenis blocks wheel/touch, the loader blocks scroll keys.
+   Not `scroll`: that makes Chrome subtract the scrollbar from vw and the title would change size. */
+html.is-intro.is-locked,
+html.is-intro.is-locked.lenis.lenis-stopped {
+  overflow-x: clip;
+  overflow-y: visible;
+}
 
 body {
   margin: 0;
