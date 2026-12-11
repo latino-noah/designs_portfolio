@@ -122,6 +122,14 @@
       960
     ]
   },
+  "site-swarm-cursor": {
+    "width": 1440,
+    "height": 900,
+    "variants": [
+      480,
+      960
+    ]
+  },
   "site-urban-digital": {
     "width": 1440,
     "height": 900,

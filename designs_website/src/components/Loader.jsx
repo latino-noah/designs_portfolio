@@ -125,6 +125,7 @@ export default function Loader({ onDone }) {
         // 'inset(0% 50% 0% 50%)' to 'inset(0% 50%)' and the left edge snaps open at once.)
         const frameL = gapX - w / 2;
         const frameR = gapX + w / 2;
+        const look = { fade: 1 }; // eases the photo out while the letters close, so it is gone before they meet
         fitWindow = () => {
           const o = letters[1].getBoundingClientRect();
           const a = letters[2].getBoundingClientRect();
@@ -134,6 +135,11 @@ export default function Loader({ onDone }) {
           let r = Math.min(frameR, a.left - gap);
           if (r <= l) l = r = gsap.utils.clamp(frameL, frameR, (o.right + a.left) / 2);
           frame.style.clipPath = `inset(0px ${frameR - r}px 0px ${l - frameL}px)`;
+          // A closed window would still paint an anti-aliased hairline: hide it outright, and let the photo
+          // fade in over its first pixels of width (and out over its last), so it rises from nothing.
+          const openPx = r - l;
+          frame.style.visibility = openPx < 0.5 ? 'hidden' : 'visible';
+          frame.style.opacity = String(gsap.utils.clamp(0, 1, openPx / (w * 0.25)) * look.fade);
         };
         fitWindow();
         gsap.ticker.add(fitWindow);
@@ -176,6 +182,7 @@ export default function Loader({ onDone }) {
 
         t.addLabel('close', at)
           .to(q('.loader__caption'), { autoAlpha: 0, duration: 0.25 }, 'close')
+          .to(look, { fade: 0, duration: 0.45, ease: 'power1.in' }, 'close+=0.08')
           .to(letters, { x: 0, duration: 0.6, ease: 'expo.in' }, 'close')
           .to(name, { scale: 1, duration: 0.6, ease: 'expo.in' }, 'close')
 
